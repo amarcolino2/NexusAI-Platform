@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\NexusAI.Modules.PromptManagement.Domain\NexusAI.Modules.PromptManagement.Domain.csproj" />
+    <ProjectReference Include="..\NexusAI.Modules.PromptManagement.Contracts\NexusAI.Modules.PromptManagement.Contracts.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="MediatR" />
+    <PackageReference Include="FluentValidation" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+  </ItemGroup>
+</Project>

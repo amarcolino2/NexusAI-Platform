@@ -1,0 +1,321 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35527.113
+MinimumVisualStudioVersion = 10.0.40219.1
+
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NexusAI.SharedKernel", "src\NexusAI.SharedKernel\NexusAI.SharedKernel.csproj", "{1A2B3C01-0000-0000-0000-000000000001}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NexusAI.API", "src\NexusAI.API\NexusAI.API.csproj", "{1A2B3C01-0000-0000-0000-000000000002}"
+EndProject
+
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NexusAI.Modules.Identity.Contracts", "src\Modules\Identity\NexusAI.Modules.Identity.Contracts\NexusAI.Modules.Identity.Contracts.csproj", "{1A2B3C02-0001-0000-0000-000000000001}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NexusAI.Modules.Identity.Domain", "src\Modules\Identity\NexusAI.Modules.Identity.Domain\NexusAI.Modules.Identity.Domain.csproj", "{1A2B3C02-0001-0000-0000-000000000002}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NexusAI.Modules.Identity.Application", "src\Modules\Identity\NexusAI.Modules.Identity.Application\NexusAI.Modules.Identity.Application.csproj", "{1A2B3C02-0001-0000-0000-000000000003}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NexusAI.Modules.Identity.Infrastructure", "src\Modules\Identity\NexusAI.Modules.Identity.Infrastructure\NexusAI.Modules.Identity.Infrastructure.csproj", "{1A2B3C02-0001-0000-0000-000000000004}"
+EndProject
+
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NexusAI.Modules.KnowledgeBase.Contracts", "src\Modules\KnowledgeBase\NexusAI.Modules.KnowledgeBase.Contracts\NexusAI.Modules.KnowledgeBase.Contracts.csproj", "{1A2B3C02-0002-0000-0000-000000000001}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NexusAI.Modules.KnowledgeBase.Domain", "src\Modules\KnowledgeBase\NexusAI.Modules.KnowledgeBase.Domain\NexusAI.Modules.KnowledgeBase.Domain.csproj", "{1A2B3C02-0002-0000-0000-000000000002}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NexusAI.Modules.KnowledgeBase.Application", "src\Modules\KnowledgeBase\NexusAI.Modules.KnowledgeBase.Application\NexusAI.Modules.KnowledgeBase.Application.csproj", "{1A2B3C02-0002-0000-0000-000000000003}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NexusAI.Modules.KnowledgeBase.Infrastructure", "src\Modules\KnowledgeBase\NexusAI.Modules.KnowledgeBase.Infrastructure\NexusAI.Modules.KnowledgeBase.Infrastructure.csproj", "{1A2B3C02-0002-0000-0000-000000000004}"
+EndProject
+
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NexusAI.Modules.Embeddings.Contracts", "src\Modules\Embeddings\NexusAI.Modules.Embeddings.Contracts\NexusAI.Modules.Embeddings.Contracts.csproj", "{1A2B3C02-0003-0000-0000-000000000001}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NexusAI.Modules.Embeddings.Domain", "src\Modules\Embeddings\NexusAI.Modules.Embeddings.Domain\NexusAI.Modules.Embeddings.Domain.csproj", "{1A2B3C02-0003-0000-0000-000000000002}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NexusAI.Modules.Embeddings.Application", "src\Modules\Embeddings\NexusAI.Modules.Embeddings.Application\NexusAI.Modules.Embeddings.Application.csproj", "{1A2B3C02-0003-0000-0000-000000000003}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NexusAI.Modules.Embeddings.Infrastructure", "src\Modules\Embeddings\NexusAI.Modules.Embeddings.Infrastructure\NexusAI.Modules.Embeddings.Infrastructure.csproj", "{1A2B3C02-0003-0000-0000-000000000004}"
+EndProject
+
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NexusAI.Modules.Conversation.Contracts", "src\Modules\Conversation\NexusAI.Modules.Conversation.Contracts\NexusAI.Modules.Conversation.Contracts.csproj", "{1A2B3C02-0004-0000-0000-000000000001}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NexusAI.Modules.Conversation.Domain", "src\Modules\Conversation\NexusAI.Modules.Conversation.Domain\NexusAI.Modules.Conversation.Domain.csproj", "{1A2B3C02-0004-0000-0000-000000000002}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NexusAI.Modules.Conversation.Application", "src\Modules\Conversation\NexusAI.Modules.Conversation.Application\NexusAI.Modules.Conversation.Application.csproj", "{1A2B3C02-0004-0000-0000-000000000003}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NexusAI.Modules.Conversation.Infrastructure", "src\Modules\Conversation\NexusAI.Modules.Conversation.Infrastructure\NexusAI.Modules.Conversation.Infrastructure.csproj", "{1A2B3C02-0004-0000-0000-000000000004}"
+EndProject
+
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NexusAI.Modules.AIOrchestration.Contracts", "src\Modules\AIOrchestration\NexusAI.Modules.AIOrchestration.Contracts\NexusAI.Modules.AIOrchestration.Contracts.csproj", "{1A2B3C02-0005-0000-0000-000000000001}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NexusAI.Modules.AIOrchestration.Domain", "src\Modules\AIOrchestration\NexusAI.Modules.AIOrchestration.Domain\NexusAI.Modules.AIOrchestration.Domain.csproj", "{1A2B3C02-0005-0000-0000-000000000002}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NexusAI.Modules.AIOrchestration.Application", "src\Modules\AIOrchestration\NexusAI.Modules.AIOrchestration.Application\NexusAI.Modules.AIOrchestration.Application.csproj", "{1A2B3C02-0005-0000-0000-000000000003}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NexusAI.Modules.AIOrchestration.Infrastructure", "src\Modules\AIOrchestration\NexusAI.Modules.AIOrchestration.Infrastructure\NexusAI.Modules.AIOrchestration.Infrastructure.csproj", "{1A2B3C02-0005-0000-0000-000000000004}"
+EndProject
+
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NexusAI.Modules.PromptManagement.Contracts", "src\Modules\PromptManagement\NexusAI.Modules.PromptManagement.Contracts\NexusAI.Modules.PromptManagement.Contracts.csproj", "{1A2B3C02-0006-0000-0000-000000000001}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NexusAI.Modules.PromptManagement.Domain", "src\Modules\PromptManagement\NexusAI.Modules.PromptManagement.Domain\NexusAI.Modules.PromptManagement.Domain.csproj", "{1A2B3C02-0006-0000-0000-000000000002}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NexusAI.Modules.PromptManagement.Application", "src\Modules\PromptManagement\NexusAI.Modules.PromptManagement.Application\NexusAI.Modules.PromptManagement.Application.csproj", "{1A2B3C02-0006-0000-0000-000000000003}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NexusAI.Modules.PromptManagement.Infrastructure", "src\Modules\PromptManagement\NexusAI.Modules.PromptManagement.Infrastructure\NexusAI.Modules.PromptManagement.Infrastructure.csproj", "{1A2B3C02-0006-0000-0000-000000000004}"
+EndProject
+
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NexusAI.Modules.Observability.Contracts", "src\Modules\Observability\NexusAI.Modules.Observability.Contracts\NexusAI.Modules.Observability.Contracts.csproj", "{1A2B3C02-0007-0000-0000-000000000001}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NexusAI.Modules.Observability.Domain", "src\Modules\Observability\NexusAI.Modules.Observability.Domain\NexusAI.Modules.Observability.Domain.csproj", "{1A2B3C02-0007-0000-0000-000000000002}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NexusAI.Modules.Observability.Application", "src\Modules\Observability\NexusAI.Modules.Observability.Application\NexusAI.Modules.Observability.Application.csproj", "{1A2B3C02-0007-0000-0000-000000000003}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NexusAI.Modules.Observability.Infrastructure", "src\Modules\Observability\NexusAI.Modules.Observability.Infrastructure\NexusAI.Modules.Observability.Infrastructure.csproj", "{1A2B3C02-0007-0000-0000-000000000004}"
+EndProject
+
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NexusAI.Architecture.Tests", "tests\architecture\NexusAI.Architecture.Tests\NexusAI.Architecture.Tests.csproj", "{1A2B3C03-0001-0000-0000-000000000001}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NexusAI.Integration.Tests", "tests\integration\NexusAI.Integration.Tests\NexusAI.Integration.Tests.csproj", "{1A2B3C03-0002-0000-0000-000000000001}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NexusAI.Modules.Identity.Domain.Tests", "tests\unit\NexusAI.Modules.Identity.Domain.Tests\NexusAI.Modules.Identity.Domain.Tests.csproj", "{1A2B3C03-0003-0000-0000-000000000001}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NexusAI.Modules.KnowledgeBase.Domain.Tests", "tests\unit\NexusAI.Modules.KnowledgeBase.Domain.Tests\NexusAI.Modules.KnowledgeBase.Domain.Tests.csproj", "{1A2B3C03-0004-0000-0000-000000000001}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NexusAI.Modules.AIOrchestration.Application.Tests", "tests\unit\NexusAI.Modules.AIOrchestration.Application.Tests\NexusAI.Modules.AIOrchestration.Application.Tests.csproj", "{1A2B3C03-0005-0000-0000-000000000001}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NexusAI.AIEvaluation.Tests", "tests\ai-evaluation\NexusAI.AIEvaluation.Tests\NexusAI.AIEvaluation.Tests.csproj", "{1A2B3C03-0006-0000-0000-000000000001}"
+EndProject
+
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{1A2B3CF0-0001-0000-0000-000000000001}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{1A2B3CF0-0002-0000-0000-000000000001}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Modules", "Modules", "{1A2B3CF0-0003-0000-0000-000000000001}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Identity", "Identity", "{1A2B3CF0-0004-0000-0000-000000000001}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "KnowledgeBase", "KnowledgeBase", "{1A2B3CF0-0005-0000-0000-000000000001}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Embeddings", "Embeddings", "{1A2B3CF0-0006-0000-0000-000000000001}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Conversation", "Conversation", "{1A2B3CF0-0007-0000-0000-000000000001}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "AIOrchestration", "AIOrchestration", "{1A2B3CF0-0008-0000-0000-000000000001}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "PromptManagement", "PromptManagement", "{1A2B3CF0-0009-0000-0000-000000000001}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Observability", "Observability", "{1A2B3CF0-000A-0000-0000-000000000001}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "unit", "unit", "{1A2B3CF0-000B-0000-0000-000000000001}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "integration", "integration", "{1A2B3CF0-000C-0000-0000-000000000001}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "architecture", "architecture", "{1A2B3CF0-000D-0000-0000-000000000001}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ai-evaluation", "ai-evaluation", "{1A2B3CF0-000E-0000-0000-000000000001}"
+EndProject
+
+Global
+    GlobalSection(SolutionConfigurationPlatforms) = preSolution
+        Debug|Any CPU = Debug|Any CPU
+        Release|Any CPU = Release|Any CPU
+    EndGlobalSection
+    GlobalSection(ProjectConfigurationPlatforms) = postSolution
+        {1A2B3C01-0000-0000-0000-000000000001}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {1A2B3C01-0000-0000-0000-000000000001}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {1A2B3C01-0000-0000-0000-000000000001}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {1A2B3C01-0000-0000-0000-000000000001}.Release|Any CPU.Build.0 = Release|Any CPU
+        {1A2B3C01-0000-0000-0000-000000000002}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {1A2B3C01-0000-0000-0000-000000000002}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {1A2B3C01-0000-0000-0000-000000000002}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {1A2B3C01-0000-0000-0000-000000000002}.Release|Any CPU.Build.0 = Release|Any CPU
+        {1A2B3C02-0001-0000-0000-000000000001}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {1A2B3C02-0001-0000-0000-000000000001}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {1A2B3C02-0001-0000-0000-000000000001}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {1A2B3C02-0001-0000-0000-000000000001}.Release|Any CPU.Build.0 = Release|Any CPU
+        {1A2B3C02-0001-0000-0000-000000000002}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {1A2B3C02-0001-0000-0000-000000000002}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {1A2B3C02-0001-0000-0000-000000000002}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {1A2B3C02-0001-0000-0000-000000000002}.Release|Any CPU.Build.0 = Release|Any CPU
+        {1A2B3C02-0001-0000-0000-000000000003}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {1A2B3C02-0001-0000-0000-000000000003}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {1A2B3C02-0001-0000-0000-000000000003}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {1A2B3C02-0001-0000-0000-000000000003}.Release|Any CPU.Build.0 = Release|Any CPU
+        {1A2B3C02-0001-0000-0000-000000000004}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {1A2B3C02-0001-0000-0000-000000000004}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {1A2B3C02-0001-0000-0000-000000000004}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {1A2B3C02-0001-0000-0000-000000000004}.Release|Any CPU.Build.0 = Release|Any CPU
+        {1A2B3C02-0002-0000-0000-000000000001}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {1A2B3C02-0002-0000-0000-000000000001}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {1A2B3C02-0002-0000-0000-000000000001}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {1A2B3C02-0002-0000-0000-000000000001}.Release|Any CPU.Build.0 = Release|Any CPU
+        {1A2B3C02-0002-0000-0000-000000000002}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {1A2B3C02-0002-0000-0000-000000000002}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {1A2B3C02-0002-0000-0000-000000000002}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {1A2B3C02-0002-0000-0000-000000000002}.Release|Any CPU.Build.0 = Release|Any CPU
+        {1A2B3C02-0002-0000-0000-000000000003}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {1A2B3C02-0002-0000-0000-000000000003}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {1A2B3C02-0002-0000-0000-000000000003}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {1A2B3C02-0002-0000-0000-000000000003}.Release|Any CPU.Build.0 = Release|Any CPU
+        {1A2B3C02-0002-0000-0000-000000000004}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {1A2B3C02-0002-0000-0000-000000000004}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {1A2B3C02-0002-0000-0000-000000000004}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {1A2B3C02-0002-0000-0000-000000000004}.Release|Any CPU.Build.0 = Release|Any CPU
+        {1A2B3C02-0003-0000-0000-000000000001}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {1A2B3C02-0003-0000-0000-000000000001}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {1A2B3C02-0003-0000-0000-000000000001}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {1A2B3C02-0003-0000-0000-000000000001}.Release|Any CPU.Build.0 = Release|Any CPU
+        {1A2B3C02-0003-0000-0000-000000000002}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {1A2B3C02-0003-0000-0000-000000000002}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {1A2B3C02-0003-0000-0000-000000000002}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {1A2B3C02-0003-0000-0000-000000000002}.Release|Any CPU.Build.0 = Release|Any CPU
+        {1A2B3C02-0003-0000-0000-000000000003}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {1A2B3C02-0003-0000-0000-000000000003}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {1A2B3C02-0003-0000-0000-000000000003}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {1A2B3C02-0003-0000-0000-000000000003}.Release|Any CPU.Build.0 = Release|Any CPU
+        {1A2B3C02-0003-0000-0000-000000000004}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {1A2B3C02-0003-0000-0000-000000000004}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {1A2B3C02-0003-0000-0000-000000000004}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {1A2B3C02-0003-0000-0000-000000000004}.Release|Any CPU.Build.0 = Release|Any CPU
+        {1A2B3C02-0004-0000-0000-000000000001}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {1A2B3C02-0004-0000-0000-000000000001}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {1A2B3C02-0004-0000-0000-000000000001}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {1A2B3C02-0004-0000-0000-000000000001}.Release|Any CPU.Build.0 = Release|Any CPU
+        {1A2B3C02-0004-0000-0000-000000000002}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {1A2B3C02-0004-0000-0000-000000000002}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {1A2B3C02-0004-0000-0000-000000000002}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {1A2B3C02-0004-0000-0000-000000000002}.Release|Any CPU.Build.0 = Release|Any CPU
+        {1A2B3C02-0004-0000-0000-000000000003}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {1A2B3C02-0004-0000-0000-000000000003}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {1A2B3C02-0004-0000-0000-000000000003}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {1A2B3C02-0004-0000-0000-000000000003}.Release|Any CPU.Build.0 = Release|Any CPU
+        {1A2B3C02-0004-0000-0000-000000000004}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {1A2B3C02-0004-0000-0000-000000000004}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {1A2B3C02-0004-0000-0000-000000000004}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {1A2B3C02-0004-0000-0000-000000000004}.Release|Any CPU.Build.0 = Release|Any CPU
+        {1A2B3C02-0005-0000-0000-000000000001}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {1A2B3C02-0005-0000-0000-000000000001}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {1A2B3C02-0005-0000-0000-000000000001}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {1A2B3C02-0005-0000-0000-000000000001}.Release|Any CPU.Build.0 = Release|Any CPU
+        {1A2B3C02-0005-0000-0000-000000000002}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {1A2B3C02-0005-0000-0000-000000000002}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {1A2B3C02-0005-0000-0000-000000000002}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {1A2B3C02-0005-0000-0000-000000000002}.Release|Any CPU.Build.0 = Release|Any CPU
+        {1A2B3C02-0005-0000-0000-000000000003}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {1A2B3C02-0005-0000-0000-000000000003}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {1A2B3C02-0005-0000-0000-000000000003}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {1A2B3C02-0005-0000-0000-000000000003}.Release|Any CPU.Build.0 = Release|Any CPU
+        {1A2B3C02-0005-0000-0000-000000000004}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {1A2B3C02-0005-0000-0000-000000000004}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {1A2B3C02-0005-0000-0000-000000000004}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {1A2B3C02-0005-0000-0000-000000000004}.Release|Any CPU.Build.0 = Release|Any CPU
+        {1A2B3C02-0006-0000-0000-000000000001}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {1A2B3C02-0006-0000-0000-000000000001}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {1A2B3C02-0006-0000-0000-000000000001}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {1A2B3C02-0006-0000-0000-000000000001}.Release|Any CPU.Build.0 = Release|Any CPU
+        {1A2B3C02-0006-0000-0000-000000000002}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {1A2B3C02-0006-0000-0000-000000000002}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {1A2B3C02-0006-0000-0000-000000000002}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {1A2B3C02-0006-0000-0000-000000000002}.Release|Any CPU.Build.0 = Release|Any CPU
+        {1A2B3C02-0006-0000-0000-000000000003}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {1A2B3C02-0006-0000-0000-000000000003}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {1A2B3C02-0006-0000-0000-000000000003}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {1A2B3C02-0006-0000-0000-000000000003}.Release|Any CPU.Build.0 = Release|Any CPU
+        {1A2B3C02-0006-0000-0000-000000000004}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {1A2B3C02-0006-0000-0000-000000000004}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {1A2B3C02-0006-0000-0000-000000000004}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {1A2B3C02-0006-0000-0000-000000000004}.Release|Any CPU.Build.0 = Release|Any CPU
+        {1A2B3C02-0007-0000-0000-000000000001}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {1A2B3C02-0007-0000-0000-000000000001}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {1A2B3C02-0007-0000-0000-000000000001}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {1A2B3C02-0007-0000-0000-000000000001}.Release|Any CPU.Build.0 = Release|Any CPU
+        {1A2B3C02-0007-0000-0000-000000000002}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {1A2B3C02-0007-0000-0000-000000000002}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {1A2B3C02-0007-0000-0000-000000000002}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {1A2B3C02-0007-0000-0000-000000000002}.Release|Any CPU.Build.0 = Release|Any CPU
+        {1A2B3C02-0007-0000-0000-000000000003}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {1A2B3C02-0007-0000-0000-000000000003}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {1A2B3C02-0007-0000-0000-000000000003}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {1A2B3C02-0007-0000-0000-000000000003}.Release|Any CPU.Build.0 = Release|Any CPU
+        {1A2B3C02-0007-0000-0000-000000000004}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {1A2B3C02-0007-0000-0000-000000000004}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {1A2B3C02-0007-0000-0000-000000000004}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {1A2B3C02-0007-0000-0000-000000000004}.Release|Any CPU.Build.0 = Release|Any CPU
+        {1A2B3C03-0001-0000-0000-000000000001}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {1A2B3C03-0001-0000-0000-000000000001}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {1A2B3C03-0001-0000-0000-000000000001}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {1A2B3C03-0001-0000-0000-000000000001}.Release|Any CPU.Build.0 = Release|Any CPU
+        {1A2B3C03-0002-0000-0000-000000000001}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {1A2B3C03-0002-0000-0000-000000000001}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {1A2B3C03-0002-0000-0000-000000000001}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {1A2B3C03-0002-0000-0000-000000000001}.Release|Any CPU.Build.0 = Release|Any CPU
+        {1A2B3C03-0003-0000-0000-000000000001}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {1A2B3C03-0003-0000-0000-000000000001}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {1A2B3C03-0003-0000-0000-000000000001}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {1A2B3C03-0003-0000-0000-000000000001}.Release|Any CPU.Build.0 = Release|Any CPU
+        {1A2B3C03-0004-0000-0000-000000000001}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {1A2B3C03-0004-0000-0000-000000000001}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {1A2B3C03-0004-0000-0000-000000000001}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {1A2B3C03-0004-0000-0000-000000000001}.Release|Any CPU.Build.0 = Release|Any CPU
+        {1A2B3C03-0005-0000-0000-000000000001}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {1A2B3C03-0005-0000-0000-000000000001}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {1A2B3C03-0005-0000-0000-000000000001}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {1A2B3C03-0005-0000-0000-000000000001}.Release|Any CPU.Build.0 = Release|Any CPU
+        {1A2B3C03-0006-0000-0000-000000000001}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {1A2B3C03-0006-0000-0000-000000000001}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {1A2B3C03-0006-0000-0000-000000000001}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {1A2B3C03-0006-0000-0000-000000000001}.Release|Any CPU.Build.0 = Release|Any CPU
+    EndGlobalSection
+    GlobalSection(SolutionProperties) = preSolution
+        HideSolutionNode = FALSE
+    EndGlobalSection
+    GlobalSection(NestedProjects) = preSolution
+        {1A2B3C01-0000-0000-0000-000000000001} = {1A2B3CF0-0001-0000-0000-000000000001}
+        {1A2B3C01-0000-0000-0000-000000000002} = {1A2B3CF0-0001-0000-0000-000000000001}
+        {1A2B3CF0-0003-0000-0000-000000000001} = {1A2B3CF0-0001-0000-0000-000000000001}
+        {1A2B3CF0-0004-0000-0000-000000000001} = {1A2B3CF0-0003-0000-0000-000000000001}
+        {1A2B3CF0-0005-0000-0000-000000000001} = {1A2B3CF0-0003-0000-0000-000000000001}
+        {1A2B3CF0-0006-0000-0000-000000000001} = {1A2B3CF0-0003-0000-0000-000000000001}
+        {1A2B3CF0-0007-0000-0000-000000000001} = {1A2B3CF0-0003-0000-0000-000000000001}
+        {1A2B3CF0-0008-0000-0000-000000000001} = {1A2B3CF0-0003-0000-0000-000000000001}
+        {1A2B3CF0-0009-0000-0000-000000000001} = {1A2B3CF0-0003-0000-0000-000000000001}
+        {1A2B3CF0-000A-0000-0000-000000000001} = {1A2B3CF0-0003-0000-0000-000000000001}
+        {1A2B3C02-0001-0000-0000-000000000001} = {1A2B3CF0-0004-0000-0000-000000000001}
+        {1A2B3C02-0001-0000-0000-000000000002} = {1A2B3CF0-0004-0000-0000-000000000001}
+        {1A2B3C02-0001-0000-0000-000000000003} = {1A2B3CF0-0004-0000-0000-000000000001}
+        {1A2B3C02-0001-0000-0000-000000000004} = {1A2B3CF0-0004-0000-0000-000000000001}
+        {1A2B3C02-0002-0000-0000-000000000001} = {1A2B3CF0-0005-0000-0000-000000000001}
+        {1A2B3C02-0002-0000-0000-000000000002} = {1A2B3CF0-0005-0000-0000-000000000001}
+        {1A2B3C02-0002-0000-0000-000000000003} = {1A2B3CF0-0005-0000-0000-000000000001}
+        {1A2B3C02-0002-0000-0000-000000000004} = {1A2B3CF0-0005-0000-0000-000000000001}
+        {1A2B3C02-0003-0000-0000-000000000001} = {1A2B3CF0-0006-0000-0000-000000000001}
+        {1A2B3C02-0003-0000-0000-000000000002} = {1A2B3CF0-0006-0000-0000-000000000001}
+        {1A2B3C02-0003-0000-0000-000000000003} = {1A2B3CF0-0006-0000-0000-000000000001}
+        {1A2B3C02-0003-0000-0000-000000000004} = {1A2B3CF0-0006-0000-0000-000000000001}
+        {1A2B3C02-0004-0000-0000-000000000001} = {1A2B3CF0-0007-0000-0000-000000000001}
+        {1A2B3C02-0004-0000-0000-000000000002} = {1A2B3CF0-0007-0000-0000-000000000001}
+        {1A2B3C02-0004-0000-0000-000000000003} = {1A2B3CF0-0007-0000-0000-000000000001}
+        {1A2B3C02-0004-0000-0000-000000000004} = {1A2B3CF0-0007-0000-0000-000000000001}
+        {1A2B3C02-0005-0000-0000-000000000001} = {1A2B3CF0-0008-0000-0000-000000000001}
+        {1A2B3C02-0005-0000-0000-000000000002} = {1A2B3CF0-0008-0000-0000-000000000001}
+        {1A2B3C02-0005-0000-0000-000000000003} = {1A2B3CF0-0008-0000-0000-000000000001}
+        {1A2B3C02-0005-0000-0000-000000000004} = {1A2B3CF0-0008-0000-0000-000000000001}
+        {1A2B3C02-0006-0000-0000-000000000001} = {1A2B3CF0-0009-0000-0000-000000000001}
+        {1A2B3C02-0006-0000-0000-000000000002} = {1A2B3CF0-0009-0000-0000-000000000001}
+        {1A2B3C02-0006-0000-0000-000000000003} = {1A2B3CF0-0009-0000-0000-000000000001}
+        {1A2B3C02-0006-0000-0000-000000000004} = {1A2B3CF0-0009-0000-0000-000000000001}
+        {1A2B3C02-0007-0000-0000-000000000001} = {1A2B3CF0-000A-0000-0000-000000000001}
+        {1A2B3C02-0007-0000-0000-000000000002} = {1A2B3CF0-000A-0000-0000-000000000001}
+        {1A2B3C02-0007-0000-0000-000000000003} = {1A2B3CF0-000A-0000-0000-000000000001}
+        {1A2B3C02-0007-0000-0000-000000000004} = {1A2B3CF0-000A-0000-0000-000000000001}
+        {1A2B3CF0-000B-0000-0000-000000000001} = {1A2B3CF0-0002-0000-0000-000000000001}
+        {1A2B3CF0-000C-0000-0000-000000000001} = {1A2B3CF0-0002-0000-0000-000000000001}
+        {1A2B3CF0-000D-0000-0000-000000000001} = {1A2B3CF0-0002-0000-0000-000000000001}
+        {1A2B3CF0-000E-0000-0000-000000000001} = {1A2B3CF0-0002-0000-0000-000000000001}
+        {1A2B3C03-0003-0000-0000-000000000001} = {1A2B3CF0-000B-0000-0000-000000000001}
+        {1A2B3C03-0004-0000-0000-000000000001} = {1A2B3CF0-000B-0000-0000-000000000001}
+        {1A2B3C03-0005-0000-0000-000000000001} = {1A2B3CF0-000B-0000-0000-000000000001}
+        {1A2B3C03-0002-0000-0000-000000000001} = {1A2B3CF0-000C-0000-0000-000000000001}
+        {1A2B3C03-0001-0000-0000-000000000001} = {1A2B3CF0-000D-0000-0000-000000000001}
+        {1A2B3C03-0006-0000-0000-000000000001} = {1A2B3CF0-000E-0000-0000-000000000001}
+    EndGlobalSection
+EndGlobal

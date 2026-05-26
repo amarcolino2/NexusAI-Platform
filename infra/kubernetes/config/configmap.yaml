@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nexusai-config
+  namespace: nexusai
+data:
+  otel-endpoint: "http://otel-collector:4317"
+  mongodb-database: "nexusai"
+  log-level: "Information"
+  rate-limit-per-minute: "100"
+  embedding-chunk-size: "512"
+  embedding-chunk-overlap: "50"
+  ai-orchestration-provider: "OpenAI"
+  semantic-cache-enabled: "true"

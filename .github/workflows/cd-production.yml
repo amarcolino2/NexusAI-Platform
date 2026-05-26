@@ -1,0 +1,66 @@
+name: CD — Production
+
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+    inputs:
+      image-tag:
+        description: "Docker image tag to deploy"
+        required: true
+
+env:
+  REGISTRY: ghcr.io
+  DOTNET_IMAGE: ghcr.io/${{ github.repository_owner }}/nexusai-api
+  GO_IMAGE: ghcr.io/${{ github.repository_owner }}/nexus-stream
+  NAMESPACE: nexusai
+
+jobs:
+  approve:
+    name: Manual Approval Gate
+    runs-on: ubuntu-latest
+    environment: production  # Requires reviewer approval in GitHub Environments
+    steps:
+      - name: Approved
+        run: echo "Deployment to production approved."
+
+  deploy-production:
+    name: Deploy to Production
+    runs-on: ubuntu-latest
+    needs: approve
+    environment: production
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve image tag
+        id: tag
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            echo "tag=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
+          else
+            echo "tag=${{ github.event.inputs.image-tag }}" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Set up kubectl
+        uses: azure/setup-kubectl@v3
+
+      - name: Configure kubeconfig
+        run: echo "${{ secrets.KUBECONFIG_PRODUCTION }}" | base64 -d > kubeconfig.yaml
+
+      - name: Deploy to production
+        run: |
+          kubectl set image deployment/nexusai-api \
+            nexusai-api=${{ env.DOTNET_IMAGE }}:${{ steps.tag.outputs.tag }} \
+            -n ${{ env.NAMESPACE }} --kubeconfig=kubeconfig.yaml
+
+          kubectl set image deployment/nexus-stream \
+            nexus-stream=${{ env.GO_IMAGE }}:${{ steps.tag.outputs.tag }} \
+            -n ${{ env.NAMESPACE }} --kubeconfig=kubeconfig.yaml
+
+          kubectl rollout status deployment/nexusai-api -n ${{ env.NAMESPACE }} --timeout=300s --kubeconfig=kubeconfig.yaml
+          kubectl rollout status deployment/nexus-stream -n ${{ env.NAMESPACE }} --timeout=300s --kubeconfig=kubeconfig.yaml
+
+      - name: Notify deployment
+        run: |
+          echo "✅ NexusAI ${{ steps.tag.outputs.tag }} deployed to production"

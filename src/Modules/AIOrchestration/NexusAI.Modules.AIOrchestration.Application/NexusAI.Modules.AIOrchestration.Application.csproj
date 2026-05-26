@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\NexusAI.Modules.AIOrchestration.Domain\NexusAI.Modules.AIOrchestration.Domain.csproj" />
+    <ProjectReference Include="..\NexusAI.Modules.AIOrchestration.Contracts\NexusAI.Modules.AIOrchestration.Contracts.csproj" />
+    <ProjectReference Include="..\..\Embeddings\NexusAI.Modules.Embeddings.Contracts\NexusAI.Modules.Embeddings.Contracts.csproj" />
+    <ProjectReference Include="..\..\Conversation\NexusAI.Modules.Conversation.Contracts\NexusAI.Modules.Conversation.Contracts.csproj" />
+    <ProjectReference Include="..\..\PromptManagement\NexusAI.Modules.PromptManagement.Contracts\NexusAI.Modules.PromptManagement.Contracts.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="MediatR" />
+    <PackageReference Include="FluentValidation" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Http" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,225 @@
+# infra/prometheus-alert-rules.yml
+# Prometheus alerting rules for the NexusAI Platform.
+# Load this file by referencing it in prometheus.yml:
+#   rule_files:
+#     - /etc/prometheus/alert-rules.yml
+
+groups:
+  # ── LLM / AI Orchestration ───────────────────────────────────────────────────
+  - name: nexusai.llm
+    interval: 1m
+    rules:
+      - alert: NexusAILlmErrorRateHigh
+        expr: |
+          (
+            sum by (provider) (rate(nexusai_nexusai_llm_errors_total[5m]))
+            /
+            sum by (provider) (rate(nexusai_nexusai_llm_requests_total[5m]))
+          ) > 0.1
+        for: 2m
+        labels:
+          severity: critical
+          team: ai-platform
+        annotations:
+          summary: "LLM error rate > 10% for provider {{ $labels.provider }}"
+          description: |
+            LLM error rate is {{ $value | humanizePercentage }} over the last 5 minutes
+            for provider {{ $labels.provider }}.
+            Check circuit-breaker state and provider API status.
+          runbook_url: "https://wiki.internal/nexusai/runbooks/llm-error-rate"
+
+      - alert: NexusAILlmLatencyP99High
+        expr: |
+          histogram_quantile(0.99,
+            sum by (le, provider) (rate(nexusai_nexusai_llm_latency_ms_bucket[10m]))
+          ) > 15000
+        for: 5m
+        labels:
+          severity: warning
+          team: ai-platform
+        annotations:
+          summary: "LLM p99 latency > 15 s for provider {{ $labels.provider }}"
+          description: "p99 latency is {{ $value | humanizeDuration }}ms."
+
+      - alert: NexusAILlmTokenBurnRateHigh
+        expr: |
+          sum(rate(nexusai_nexusai_llm_prompt_tokens_total[1h])) > 500000
+        for: 10m
+        labels:
+          severity: warning
+          team: ai-platform
+        annotations:
+          summary: "LLM token burn rate > 500k prompt tokens / hour"
+          description: "Current rate: {{ $value | humanize }} tokens/hour. Review cost."
+
+  # ── RAG Pipeline ─────────────────────────────────────────────────────────────
+  - name: nexusai.rag
+    interval: 1m
+    rules:
+      - alert: NexusAIRagLatencyP99High
+        expr: |
+          histogram_quantile(0.99,
+            sum by (le) (rate(nexusai_nexusai_rag_latency_ms_bucket[10m]))
+          ) > 5000
+        for: 5m
+        labels:
+          severity: warning
+          team: ai-platform
+        annotations:
+          summary: "RAG pipeline p99 latency > 5 s"
+          description: "p99 RAG latency is {{ $value }}ms. Check embedding service and vector search."
+
+      - alert: NexusAICacheMissRateHigh
+        expr: |
+          (
+            sum(rate(nexusai_nexusai_semantic_cache_misses_total[10m]))
+            /
+            (
+              sum(rate(nexusai_nexusai_semantic_cache_hits_total[10m])) +
+              sum(rate(nexusai_nexusai_semantic_cache_misses_total[10m]))
+            )
+          ) > 0.8
+        for: 10m
+        labels:
+          severity: warning
+          team: ai-platform
+        annotations:
+          summary: "Semantic cache miss rate > 80%"
+          description: |
+            Cache miss rate is {{ $value | humanizePercentage }}.
+            Consider lowering the similarity threshold or warming the cache.
+
+      - alert: NexusAIVectorSearchLatencyHigh
+        expr: |
+          histogram_quantile(0.95,
+            sum by (le) (rate(nexusai_nexusai_vector_search_latency_ms_bucket[5m]))
+          ) > 2000
+        for: 5m
+        labels:
+          severity: warning
+          team: ai-platform
+        annotations:
+          summary: "Vector search p95 latency > 2 s"
+          description: "Atlas vector search is slow. Check MongoDB Atlas cluster health."
+
+  # ── Document Ingestion ────────────────────────────────────────────────────────
+  - name: nexusai.ingestion
+    interval: 1m
+    rules:
+      - alert: NexusAIIngestionFailureRateHigh
+        expr: |
+          (
+            sum(rate(nexusai_nexusai_document_ingestion_failures_total[10m]))
+            /
+            sum(rate(nexusai_nexusai_documents_ingested_total[10m]))
+          ) > 0.05
+        for: 5m
+        labels:
+          severity: critical
+          team: ai-platform
+        annotations:
+          summary: "Document ingestion failure rate > 5%"
+          description: "Ingestion failure rate is {{ $value | humanizePercentage }}. Check chunking and embedding pipelines."
+
+      - alert: NexusAIIngestionQueueStale
+        expr: |
+          (
+            nexusai_nexusai_documents_ingested_total offset 15m
+            == nexusai_nexusai_documents_ingested_total
+          )
+          and
+          nexusai_nexusai_documents_ingested_total > 0
+        for: 15m
+        labels:
+          severity: warning
+          team: ai-platform
+        annotations:
+          summary: "Document ingestion queue appears stalled (no progress in 15 min)"
+          description: "Background ingestion worker may be hung. Check WorkerService logs."
+
+  # ── NexusStream (Go SSE service) ──────────────────────────────────────────────
+  - name: nexusai.stream
+    interval: 30s
+    rules:
+      - alert: NexusStreamSseConnectionsHigh
+        expr: |
+          nexusai_stream_nexusai_stream_sse_active_connections > 5000
+        for: 5m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "NexusStream SSE connections > 5000"
+          description: "Active SSE connections: {{ $value }}. Consider scaling NexusStream horizontally."
+
+      - alert: NexusStreamJobFailureRateHigh
+        expr: |
+          (
+            rate(nexusai_stream_nexusai_stream_jobs_failures_total[5m])
+            /
+            rate(nexusai_stream_nexusai_stream_jobs_processed_total[5m])
+          ) > 0.05
+        for: 3m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: "NexusStream job failure rate > 5%"
+          description: "Redis Streams consumer group is failing to process jobs. Check NexusStream logs."
+
+      - alert: NexusStreamJobQueueDepthHigh
+        expr: |
+          nexusai_stream_nexusai_stream_job_queue_depth > 1000
+        for: 5m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "NexusStream job queue depth > 1000"
+          description: "Redis Streams backlog is growing. Current depth: {{ $value }} jobs."
+
+  # ── Resilience / Circuit Breakers ─────────────────────────────────────────────
+  - name: nexusai.resilience
+    interval: 30s
+    rules:
+      - alert: NexusAIEmbeddingServiceDown
+        expr: |
+          up{job="nexusai-api"} == 1
+          and
+          sum(rate(nexusai_nexusai_embedding_requests_total[5m])) == 0
+        for: 5m
+        labels:
+          severity: critical
+          team: ai-platform
+        annotations:
+          summary: "Embedding service appears down (no requests processed)"
+          description: "API is up but embedding requests have stopped. Polly circuit breaker may be open."
+
+  # ── Infrastructure ────────────────────────────────────────────────────────────
+  - name: nexusai.infra
+    interval: 1m
+    rules:
+      - alert: NexusAIApiHighErrorRate
+        expr: |
+          (
+            sum(rate(http_server_request_duration_seconds_count{job="nexusai-api",http_response_status_code=~"5.."}[5m]))
+            /
+            sum(rate(http_server_request_duration_seconds_count{job="nexusai-api"}[5m]))
+          ) > 0.01
+        for: 2m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: "NexusAI API HTTP 5xx error rate > 1%"
+          description: "Error rate is {{ $value | humanizePercentage }}."
+
+      - alert: NexusAIApiDown
+        expr: up{job="nexusai-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: "NexusAI API is DOWN"
+          description: "Prometheus cannot scrape the NexusAI API /metrics endpoint."

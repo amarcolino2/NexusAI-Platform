@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\NexusAI.SharedKernel\NexusAI.SharedKernel.csproj" />
+  </ItemGroup>
+</Project>

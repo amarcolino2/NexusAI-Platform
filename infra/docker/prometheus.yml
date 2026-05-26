@@ -1,0 +1,66 @@
+# infra/docker/prometheus.yml
+# Prometheus scrape configuration for local development
+
+global:
+  scrape_interval:     15s
+  evaluation_interval: 15s
+  # Attach these labels to every time series produced by this Prometheus instance
+  external_labels:
+    environment: development
+    platform:    nexusai
+
+# Alert rules — see infra/prometheus-alert-rules.yml
+rule_files:
+  - /etc/prometheus/alert-rules.yml
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: []  # wire up Alertmanager here when deploying to production
+
+scrape_configs:
+  # ── Prometheus self-monitoring ────────────────────────────────────────────────
+  - job_name: prometheus
+    static_configs:
+      - targets: [localhost:9090]
+
+  # ── OTel Collector — collector's own internal metrics ─────────────────────────
+  - job_name: otel-collector
+    static_configs:
+      - targets: [otel-collector:8888]
+
+  # ── OTel Collector — OTLP-pushed metrics re-exposed on 8889 ──────────────────
+  - job_name: otel-collector-metrics
+    static_configs:
+      - targets: [otel-collector:8889]
+
+  # ── NexusAI API (.NET 9) ──────────────────────────────────────────────────────
+  - job_name: nexusai-api
+    static_configs:
+      - targets: [api:8080]
+    metrics_path: /metrics
+    scrape_interval: 10s   # tighter for AI/LLM metrics
+
+  # ── NexusStream (Go SSE service) ──────────────────────────────────────────────
+  - job_name: nexusai-stream
+    static_configs:
+      - targets: [stream:8081]
+    metrics_path: /metrics
+    scrape_interval: 10s
+
+  # ── Redis exporter ────────────────────────────────────────────────────────────
+  - job_name: redis
+    static_configs:
+      - targets: [redis-exporter:9121]
+
+  # ── MongoDB exporter ──────────────────────────────────────────────────────────
+  - job_name: mongodb
+    static_configs:
+      - targets: [mongodb-exporter:9216]
+    # Atlas-specific: restrict to the collections we care about
+    params:
+      collect[]:
+        - diagnosticdata
+        - replicasetstatus
+        - dbstats
+        - topmetrics

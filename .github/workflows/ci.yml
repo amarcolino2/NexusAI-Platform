@@ -1,0 +1,142 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+env:
+  DOTNET_VERSION: "9.0.x"
+  GO_VERSION: "1.23"
+  NODE_VERSION: "20"
+
+jobs:
+  # ── .NET Build & Test ──────────────────────────────────────────────────────
+  dotnet:
+    name: .NET Build & Test
+    runs-on: ubuntu-latest
+    services:
+      mongodb:
+        image: mongo:7.0
+        ports: ["27017:27017"]
+      redis:
+        image: redis:7.2-alpine
+        ports: ["6379:6379"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET ${{ env.DOTNET_VERSION }}
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Restore
+        run: dotnet restore NexusAI.sln
+
+      - name: Build
+        run: dotnet build NexusAI.sln --no-restore -c Release
+
+      - name: Unit Tests
+        run: |
+          dotnet test tests/unit/NexusAI.Modules.Identity.Domain.Tests \
+            --no-build -c Release \
+            --collect:"XPlat Code Coverage" \
+            --results-directory ./coverage/unit
+          dotnet test tests/unit/NexusAI.Modules.KnowledgeBase.Domain.Tests \
+            --no-build -c Release \
+            --collect:"XPlat Code Coverage" \
+            --results-directory ./coverage/unit
+          dotnet test tests/unit/NexusAI.Modules.AIOrchestration.Application.Tests \
+            --no-build -c Release \
+            --collect:"XPlat Code Coverage" \
+            --results-directory ./coverage/unit
+
+      - name: Architecture Tests
+        run: |
+          dotnet test tests/architecture/NexusAI.Architecture.Tests \
+            --no-build -c Release
+
+      - name: Integration Tests
+        run: |
+          dotnet test tests/integration/NexusAI.Integration.Tests \
+            --no-build -c Release \
+            --collect:"XPlat Code Coverage" \
+            --results-directory ./coverage/integration
+        env:
+          ConnectionStrings__MongoDB: "mongodb://localhost:27017"
+          ConnectionStrings__Redis: "localhost:6379"
+          Jwt__Secret: "ci-test-secret-key-256-bits-minimum!"
+
+      - name: Upload Coverage
+        uses: codecov/codecov-action@v4
+        with:
+          directory: ./coverage
+          fail_ci_if_error: false
+
+  # ── Go Build & Test ────────────────────────────────────────────────────────
+  go:
+    name: Go Build & Test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/nexus-stream
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Go ${{ env.GO_VERSION }}
+        uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache: true
+          cache-dependency-path: services/nexus-stream/go.sum
+
+      - name: Download modules
+        run: go mod download
+
+      - name: Build
+        run: go build ./...
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Test
+        run: go test ./... -race -coverprofile=coverage.out
+
+      - name: golangci-lint
+        uses: golangci/golangci-lint-action@v6
+        with:
+          working-directory: services/nexus-stream
+          version: latest
+
+  # ── Frontend Build ─────────────────────────────────────────────────────────
+  frontend:
+    name: Frontend Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type-check
+        run: npm run type-check
+
+      - name: Build
+        run: npm run build

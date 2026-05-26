@@ -1,0 +1,142 @@
+# infra/docker/otel-collector.yml
+# OpenTelemetry Collector — enterprise configuration
+# Pipelines: traces (with tail-sampling) → Jaeger
+#            metrics → Prometheus
+#            logs    → Seq (via OTLP/HTTP) + debug console
+
+extensions:
+  health_check:
+    endpoint: 0.0.0.0:13133
+  pprof:
+    endpoint: 0.0.0.0:1777
+
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+  # Scrape Prometheus metrics from services that expose /metrics directly
+  # (useful as a fallback; main path is push via OTLP)
+  prometheus/self:
+    config:
+      scrape_configs:
+        - job_name: otel-collector
+          scrape_interval: 30s
+          static_configs:
+            - targets: [0.0.0.0:8888]   # collector's own /metrics
+
+processors:
+  memory_limiter:
+    limit_mib:       512
+    spike_limit_mib: 128
+    check_interval:  5s
+
+  batch:
+    timeout:         1s
+    send_batch_size: 1024
+
+  # Enrich every span/metric/log with deployment metadata
+  resource:
+    attributes:
+      - key:    deployment.environment
+        value:  development
+        action: upsert
+      - key:    service.namespace
+        value:  nexusai
+        action: upsert
+
+  # Add k8s pod/namespace attributes (no-op outside k8s; won't break local dev)
+  k8sattributes:
+    auth_type: serviceAccount
+    passthrough: true          # passthrough=true = safe in local Docker mode
+    extract:
+      metadata:
+        - k8s.pod.name
+        - k8s.namespace.name
+        - k8s.node.name
+        - k8s.deployment.name
+
+  # Tail-based sampling:
+  #   • 100% of error traces
+  #   • 100% of slow traces (>2 s)
+  #   • 10% of healthy fast traces (reduce storage cost)
+  tail_sampling:
+    decision_wait:        10s
+    num_traces:           50000
+    expected_new_traces_per_sec: 100
+    policies:
+      - name:   sample-errors
+        type:   status_code
+        status_code: {status_codes: [ERROR]}
+
+      - name:   sample-slow-traces
+        type:   latency
+        latency: {threshold_ms: 2000}
+
+      - name:   sample-ai-traces
+        type:   string_attribute
+        string_attribute:
+          key:   nexusai.cqrs.type
+          values: [command]
+
+      - name:   probabilistic-fallback
+        type:   probabilistic
+        probabilistic: {sampling_percentage: 10}
+
+  # Filter out ultra-noisy health/metrics probes before they reach Jaeger
+  filter/drop-health:
+    traces:
+      span:
+        - 'attributes["http.target"] == "/health"'
+        - 'attributes["http.target"] == "/health/ready"'
+        - 'attributes["http.target"] == "/health/live"'
+        - 'attributes["http.target"] == "/metrics"'
+
+exporters:
+  # Traces → Jaeger
+  otlp/jaeger:
+    endpoint: jaeger:4317
+    tls:
+      insecure: true
+
+  # Metrics → Prometheus pull endpoint (collector scrapes .NET + Go Prometheus exporters
+  #           AND receives OTLP metrics pushed by the services)
+  prometheus:
+    endpoint:          "0.0.0.0:8889"
+    namespace:         nexusai
+    send_timestamps:   true
+    metric_expiration: 3m
+
+  # Logs → Seq via OTLP/HTTP  (Seq 2024.1+ supports OTLP natively)
+  otlphttp/seq:
+    endpoint: http://seq:5341/ingest/otlp
+    tls:
+      insecure: true
+    headers:
+      X-Seq-ApiKey: ""   # set via env var SEQ_API_KEY if auth is enabled
+
+  # Debug — prints a summary line per item; keep at 'basic' to avoid flooding logs
+  debug:
+    verbosity: basic
+
+service:
+  extensions: [health_check, pprof]
+
+  pipelines:
+    traces:
+      receivers:  [otlp]
+      processors: [memory_limiter, resource, k8sattributes, filter/drop-health, tail_sampling, batch]
+      exporters:  [otlp/jaeger, debug]
+
+    metrics:
+      receivers:  [otlp, prometheus/self]
+      processors: [memory_limiter, resource, batch]
+      exporters:  [prometheus]
+
+    logs:
+      receivers:  [otlp]
+      processors: [memory_limiter, resource, k8sattributes, batch]
+      exporters:  [otlphttp/seq, debug]

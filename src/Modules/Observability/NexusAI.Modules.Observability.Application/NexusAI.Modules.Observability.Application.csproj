@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\NexusAI.Modules.Observability.Domain\NexusAI.Modules.Observability.Domain.csproj" />
+    <ProjectReference Include="..\NexusAI.Modules.Observability.Contracts\NexusAI.Modules.Observability.Contracts.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="MediatR" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,38 @@
+<Project>
+
+  <!-- ── Common Build Properties ─────────────────────────────────────────── -->
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <WarningsAsErrors>CS8618;CS8625;CS8600</WarningsAsErrors>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <AnalysisLevel>latest</AnalysisLevel>
+  </PropertyGroup>
+
+  <!-- ── NuGet Package Metadata (for publishable packages) ───────────────── -->
+  <PropertyGroup>
+    <Authors>NexusAI Platform</Authors>
+    <Company>NexusAI</Company>
+    <Product>NexusAI Platform</Product>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryType>git</RepositoryType>
+    <RepositoryUrl>https://github.com/your-org/nexusai-platform</RepositoryUrl>
+  </PropertyGroup>
+
+  <!-- ── Deterministic Builds ─────────────────────────────────────────────── -->
+  <PropertyGroup Condition="'$(CI)' == 'true'">
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <!-- ── Test Projects ─────────────────────────────────────────────────────── -->
+  <PropertyGroup Condition="$(MSBuildProjectName.EndsWith('.Tests'))">
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+</Project>

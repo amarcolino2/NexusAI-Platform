@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\NexusAI.Modules.KnowledgeBase.Domain\NexusAI.Modules.KnowledgeBase.Domain.csproj" />
+    <ProjectReference Include="..\NexusAI.Modules.KnowledgeBase.Contracts\NexusAI.Modules.KnowledgeBase.Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MediatR" />
+    <PackageReference Include="FluentValidation" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+  </ItemGroup>
+
+</Project>

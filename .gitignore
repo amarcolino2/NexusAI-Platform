@@ -1,0 +1,47 @@
+# ── .NET ─────────────────────────────────────────────────────────────────────
+*.user
+*.suo
+.vs/
+bin/
+obj/
+TestResults/
+*.coverage
+coverage.cobertura.xml
+*.trx
+
+# ── Go ────────────────────────────────────────────────────────────────────────
+services/nexus-stream/nexus-stream
+services/nexus-stream/coverage.out
+services/nexus-stream/coverage.html
+
+# ── Node.js / Next.js ─────────────────────────────────────────────────────────
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/.env.local
+
+# ── Environment ───────────────────────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# ── Docker ────────────────────────────────────────────────────────────────────
+infra/docker/grafana/
+
+# ── Storage ───────────────────────────────────────────────────────────────────
+uploads/
+
+# ── Keys ─────────────────────────────────────────────────────────────────────
+*.pem
+*.key
+!*.example.pem
+keys/
+
+# ── IDE ───────────────────────────────────────────────────────────────────────
+.idea/
+*.swp
+.DS_Store
+
+# ── Secrets (never commit real secrets) ──────────────────────────────────────
+infra/kubernetes/config/secrets.yaml

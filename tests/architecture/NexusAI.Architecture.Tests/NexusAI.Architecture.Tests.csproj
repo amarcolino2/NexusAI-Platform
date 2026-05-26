@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <!-- All module domain assemblies — for layer dependency analysis -->
+    <ProjectReference Include="..\..\..\src\NexusAI.SharedKernel\NexusAI.SharedKernel.csproj" />
+    <ProjectReference Include="..\..\..\src\Modules\Identity\NexusAI.Modules.Identity.Domain\NexusAI.Modules.Identity.Domain.csproj" />
+    <ProjectReference Include="..\..\..\src\Modules\Identity\NexusAI.Modules.Identity.Application\NexusAI.Modules.Identity.Application.csproj" />
+    <ProjectReference Include="..\..\..\src\Modules\Identity\NexusAI.Modules.Identity.Infrastructure\NexusAI.Modules.Identity.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\..\src\Modules\KnowledgeBase\NexusAI.Modules.KnowledgeBase.Domain\NexusAI.Modules.KnowledgeBase.Domain.csproj" />
+    <ProjectReference Include="..\..\..\src\Modules\KnowledgeBase\NexusAI.Modules.KnowledgeBase.Application\NexusAI.Modules.KnowledgeBase.Application.csproj" />
+    <ProjectReference Include="..\..\..\src\Modules\KnowledgeBase\NexusAI.Modules.KnowledgeBase.Infrastructure\NexusAI.Modules.KnowledgeBase.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\..\src\Modules\Embeddings\NexusAI.Modules.Embeddings.Domain\NexusAI.Modules.Embeddings.Domain.csproj" />
+    <ProjectReference Include="..\..\..\src\Modules\Embeddings\NexusAI.Modules.Embeddings.Application\NexusAI.Modules.Embeddings.Application.csproj" />
+    <ProjectReference Include="..\..\..\src\Modules\Embeddings\NexusAI.Modules.Embeddings.Infrastructure\NexusAI.Modules.Embeddings.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\..\src\Modules\Conversation\NexusAI.Modules.Conversation.Domain\NexusAI.Modules.Conversation.Domain.csproj" />
+    <ProjectReference Include="..\..\..\src\Modules\Conversation\NexusAI.Modules.Conversation.Application\NexusAI.Modules.Conversation.Application.csproj" />
+    <ProjectReference Include="..\..\..\src\Modules\AIOrchestration\NexusAI.Modules.AIOrchestration.Domain\NexusAI.Modules.AIOrchestration.Domain.csproj" />
+    <ProjectReference Include="..\..\..\src\Modules\AIOrchestration\NexusAI.Modules.AIOrchestration.Application\NexusAI.Modules.AIOrchestration.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="FluentAssertions" />
+    <PackageReference Include="NetArchTest.Rules" />
+    <PackageReference Include="coverlet.collector">
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+</Project>

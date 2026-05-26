@@ -1,0 +1,105 @@
+name: CD — Staging
+
+on:
+  push:
+    branches: [develop]
+  workflow_dispatch:
+
+env:
+  REGISTRY: ghcr.io
+  DOTNET_IMAGE: ghcr.io/${{ github.repository_owner }}/nexusai-api
+  GO_IMAGE: ghcr.io/${{ github.repository_owner }}/nexus-stream
+  FRONTEND_IMAGE: ghcr.io/${{ github.repository_owner }}/nexusai-frontend
+  ENVIRONMENT: staging
+  NAMESPACE: nexusai-staging
+
+jobs:
+  build-and-push:
+    name: Build & Push Images
+    runs-on: ubuntu-latest
+    outputs:
+      sha-short: ${{ steps.vars.outputs.sha-short }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set SHA short
+        id: vars
+        run: echo "sha-short=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build & Push .NET API
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: infra/docker/Dockerfile.api
+          push: true
+          tags: |
+            ${{ env.DOTNET_IMAGE }}:${{ steps.vars.outputs.sha-short }}
+            ${{ env.DOTNET_IMAGE }}:staging
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Build & Push Go Service
+        uses: docker/build-push-action@v5
+        with:
+          context: services/nexus-stream
+          file: infra/docker/Dockerfile.go
+          push: true
+          tags: |
+            ${{ env.GO_IMAGE }}:${{ steps.vars.outputs.sha-short }}
+            ${{ env.GO_IMAGE }}:staging
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Build & Push Frontend
+        uses: docker/build-push-action@v5
+        with:
+          context: frontend
+          file: infra/docker/Dockerfile.frontend
+          push: true
+          tags: |
+            ${{ env.FRONTEND_IMAGE }}:${{ steps.vars.outputs.sha-short }}
+            ${{ env.FRONTEND_IMAGE }}:staging
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy-staging:
+    name: Deploy to Staging
+    runs-on: ubuntu-latest
+    needs: build-and-push
+    environment: staging
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up kubectl
+        uses: azure/setup-kubectl@v3
+
+      - name: Configure kubeconfig
+        run: |
+          echo "${{ secrets.KUBECONFIG_STAGING }}" | base64 -d > kubeconfig.yaml
+        env:
+          KUBECONFIG: ./kubeconfig.yaml
+
+      - name: Deploy to staging
+        run: |
+          kubectl set image deployment/nexusai-api \
+            nexusai-api=${{ env.DOTNET_IMAGE }}:${{ needs.build-and-push.outputs.sha-short }} \
+            -n ${{ env.NAMESPACE }} --kubeconfig=kubeconfig.yaml
+
+          kubectl set image deployment/nexus-stream \
+            nexus-stream=${{ env.GO_IMAGE }}:${{ needs.build-and-push.outputs.sha-short }} \
+            -n ${{ env.NAMESPACE }} --kubeconfig=kubeconfig.yaml
+
+          kubectl rollout status deployment/nexusai-api -n ${{ env.NAMESPACE }} --kubeconfig=kubeconfig.yaml
+          kubectl rollout status deployment/nexus-stream -n ${{ env.NAMESPACE }} --kubeconfig=kubeconfig.yaml
